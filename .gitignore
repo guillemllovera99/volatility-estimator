@@ -1,0 +1,42 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+
+# ---- virtual environments ----
+.env
+.venv
+venv/
+ENV/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- IDE ----
+.vscode/
+.idea/
+
+# ---- data ----
+data/raw/
+data/processed/
+
+# ---- logs & outputs ----
+logs/
+reports/
+*.log
+
+# ---- pytest ----
+.pytest_cache/
+
+# ---- mypy ----
+.mypy_cache/
+
+# ---- ruff ----
+.ruff_cache/
