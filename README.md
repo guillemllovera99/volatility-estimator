@@ -1,36 +1,40 @@
 # Volatility Estimator (volest)
 
-A small, reproducible tool to compute and compare multiple **realized volatility** measures on the same asset, and to quantify how volatility changes **around scheduled macro events** (e.g., CPI releases, central bank meetings).
+A small, reproducible tool to compute and compare multiple **realized volatility** measures on the same asset, and quantify how volatility changes **around scheduled macro events** (e.g., CPI releases, FOMC meetings).
 
-This repository is intentionally positioned as a **risk / time-series analytics tool** (not an alpha/trading strategy).
+This is intentionally a **risk / time-series analytics tool** (not an alpha strategy).
 
 ## What it does
 
 ### Volatility measures (daily data)
-- Log returns
+- Computes **log returns**
 - Rolling historical volatility (annualized) with configurable windows (default: 20 / 60 / 120 trading days)
-- EWMA volatility (RiskMetrics-style, configurable lambda)
+- **EWMA volatility** (RiskMetrics-style) to react faster to recent shocks
+- Optional realized-vol proxy via sqrt(sum of squared returns) (included as a helper)
 
 ### Event-aware volatility (event study)
-- Define an event window in trading days, e.g. `[-10, +10]`
-- Compare pre-event vs post-event realized volatility
-- Measure volatility jump size and how quickly volatility decays after the event
-- Run the same event study across multiple assets to compare which markets price information fastest
+- Aligns event dates to the nearest available **trading day**
+- Builds event windows in trading days (e.g. `[-10, +10]`)
+- Computes:
+  - pre-event vs post-event annualized volatility
+  - volatility ratio (post / pre)
+  - max drawdown over the full window
 
 ## Data
+
 ### Prices
-By default, prices are fetched from **Stooq** (free, no API key). Daily adjusted close is used where available.
+Prices are fetched from **Stooq** (free, no API key). For US ETFs, symbols often look like `spy.us`.
 
 ### Event calendar
-A small reproducible macro event calendar is kept in:
+A small reproducible macro event calendar is committed to:
 - `data/external/events_macro.csv`
 
-This avoids fragile scraping and keeps results reproducible.
+For the MVP it includes US **CPI** and **FOMC** dates (2019). Extendable.
 
 ## Install
 
-Create and activate a Python environment (venv/conda both work), then:
+From the repo root:
 
 ```bash
-pip install -e ".[dev]"
+python -m pip install -e .
 
