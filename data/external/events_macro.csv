@@ -1,0 +1,22 @@
+event_type,region,event_date,description,source
+CPI,US,2019-01-11,US CPI release,BLS
+CPI,US,2019-02-13,US CPI release,BLS
+CPI,US,2019-03-12,US CPI release,BLS
+CPI,US,2019-04-10,US CPI release,BLS
+CPI,US,2019-05-10,US CPI release,BLS
+CPI,US,2019-06-12,US CPI release,BLS
+CPI,US,2019-07-11,US CPI release,BLS
+CPI,US,2019-08-13,US CPI release,BLS
+CPI,US,2019-09-12,US CPI release,BLS
+CPI,US,2019-10-10,US CPI release,BLS
+CPI,US,2019-11-13,US CPI release,BLS
+CPI,US,2019-12-11,US CPI release,BLS
+
+FOMC,US,2019-01-30,FOMC rate decision,Federal Reserve
+FOMC,US,2019-03-20,FOMC rate decision,Federal Reserve
+FOMC,US,2019-05-01,FOMC rate decision,Federal Reserve
+FOMC,US,2019-06-19,FOMC rate decision,Federal Reserve
+FOMC,US,2019-07-31,FOMC rate decision,Federal Reserve
+FOMC,US,2019-09-18,FOMC rate decision,Federal Reserve
+FOMC,US,2019-10-30,FOMC rate decision,Federal Reserve
+FOMC,US,2019-12-11,FOMC rate decision,Federal Reserve
